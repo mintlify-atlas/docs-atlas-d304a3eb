@@ -1,0 +1,69 @@
+---
+title: "Tameable companions in WilderNature"
+description: "Find out which WilderNature animals can be tamed, what items to use, and what special behaviors your companions unlock after taming."
+keywords: ["tameable", "taming", "dog", "scorpion", "companion", "trust", "wildernature", "wildlife"]
+---
+
+Two animals in WilderNature can be brought under your wing: the Dog and the Scorpion. Each uses a different approach — the Dog is tamed directly with food, while the Scorpion requires patience and a careful trust-building process before it accepts you. Once bonded, both companions unlock behaviors that go well beyond basic companionship.
+
+For a full explanation of how trust levels work, how to raise them efficiently, and what thresholds unlock new behaviors, see the [trust and taming system](/systems/trust-taming) page.
+
+<CardGroup cols={2}>
+  <Card title="Dog" icon="dog">
+    Tamed with cooked meat. A loyal companion that hunts, fetches, stores items, and seeks shelter in rain.
+  </Card>
+  <Card title="Scorpion" icon="bug">
+    Tamed through a careful trust system using Fermented Spider Eyes. A stealthy burrowing companion that ambushes skeletons and stores items underground.
+  </Card>
+</CardGroup>
+
+## Dog
+
+Dogs spawn in **Plains** biomes and are one of the most feature-rich companions in WilderNature.
+
+**Taming**
+
+Dogs are tamed and fed with **cooked meat** (replacing the vanilla bone mechanic). Feed a dog cooked meat until hearts appear to complete the taming process.
+
+**Behaviors after taming**
+
+- **Hunting:** Dogs actively hunt skeletons and react to their drops, picking up bones and other skeleton loot.
+- **Item carrying:** A tamed dog can pick up, carry, and transport items in the world.
+- **Burrow storage:** Dogs dig personal **burrows** that serve as shared storage. They deposit carried items into their burrow and can retrieve them later.
+- **Fetch:** Dogs will retrieve thrown items and bring them back to their owner when asked.
+- **Delivery:** Tamed dogs can bring specific items to their owner on their own initiative.
+- **Rain shelter:** Dogs seek shelter autonomously when it rains.
+- **Resting:** Dogs rest, lie down, and sleep near their owner when inactive.
+- **Threat awareness:** Dogs react to nearby raccoons and creepers, alerting the player.
+
+**Drops** (if killed)
+- Items from the dog loot table (check `/data/wildernature/loot_table/entities/dog.json`)
+
+---
+
+## Scorpion
+
+Scorpions spawn in **Desert** biomes and require considerably more effort to tame than a dog, but the payoff is a unique stealth companion.
+
+**Building trust**
+
+Scorpions use a **trust-based taming system**. You cannot simply feed one immediately — the scorpion must first become comfortable with your presence.
+
+1. Locate a scorpion (watch for glowing eyes in sandy or dirt terrain at night).
+2. Approach slowly and offer **Fermented Spider Eyes** over multiple interactions.
+3. Each accepted offering increases trust. Rushing or attacking the scorpion resets progress.
+4. Once trust is high enough, the scorpion becomes tame and follows you.
+
+**Behaviors after taming**
+
+- **Burrowing storage:** Like the Dog's burrow, a tamed scorpion can use its underground tunnels as a storage system.
+- **Ambush hunting:** Tamed scorpions retain their ambush instincts and will strike at nearby hostile mobs — particularly skeletons — before retreating to a safe position.
+- **Stealth repositioning:** Rather than standing and fighting, scorpions rely on hit-and-fade tactics, making them effective against single targets but less suited to open brawls.
+- **Glowing eyes:** Even when tamed and burrowed, the scorpion's glowing eyes remain visible in the dark, letting you locate your companion at night.
+
+**Drops** (if killed)
+- No dedicated loot table found in source data
+
+<Tip>
+  Refer to the [trust and taming system](/systems/trust-taming) page for detailed trust thresholds, a list of all accepted items per animal, and tips on raising trust quickly without triggering a defensive response.
+</Tip>

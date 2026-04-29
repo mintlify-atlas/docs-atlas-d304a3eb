@@ -1,0 +1,48 @@
+---
+title: "Field Journal: tracking wildlife in your world"
+description: "The WilderNature Field Journal is an in-game animal encyclopedia that shows each creature's biomes, behaviors, and trust status as you explore."
+---
+
+The Field Journal — formerly called the Animal Compendium — is an in-game reference book that catalogs every creature added by WilderNature. Right-clicking with it opens a browsable encyclopedia showing spawn biomes, behavioral flags, preferred food, and tameability for each animal. As you encounter more creatures in the wild, the Field Journal becomes your primary tool for understanding how to approach, feed, and befriend them safely.
+
+## Crafting the Field Journal
+
+The Field Journal is obtained as a craftable item in the mod. While no dedicated crafting recipe file is bundled under `data/wildernature/recipe/field_journal`, the introduction page notes it is crafted from leather and a book. Check your in-game recipe viewer (REI, JEI, or EMI) to confirm the exact shape for your version.
+
+## What the Field Journal shows
+
+Each entry in the journal corresponds to one creature and displays the following information:
+
+| Field | Description |
+|-------|-------------|
+| **Entity** | The creature the entry describes. |
+| **Biomes** | A list of biomes where the creature spawns naturally. |
+| **Friendly** | Whether the creature is passive and will not attack under normal conditions. |
+| **Neutral** | Whether the creature is neutral — tolerant unless provoked. |
+| **Defensive** | Whether the creature will retaliate when threatened or cornered. |
+| **Tameable** | Whether the creature can be tamed or have its trust built up over time. |
+| **Food** | The item or item tag the creature accepts as food (used for feeding, trust-building, or breeding). |
+
+Entries are sorted alphabetically by entity ID, so you can quickly scan down the list to find any creature.
+
+## Reading behavioral flags
+
+The three behavior flags — **Friendly**, **Neutral**, and **Defensive** — are not mutually exclusive. A Dog, for example, is flagged as friendly, neutral, and defensive simultaneously: it will not initiate attacks on its own, tolerates strangers, but will retaliate if you or its owner are threatened. Compare a few real entries:
+
+| Creature | Friendly | Neutral | Defensive | Tameable |
+|----------|----------|---------|-----------|----------|
+| Dog | Yes | Yes | Yes | Yes |
+| Squirrel | Yes | No | No | No |
+| Scorpion | No | No | Yes | Yes |
+| Swift Fox | No | Yes | No | No |
+| Hippo | No | No | Yes | No |
+| Elephant | No | No | Yes | No |
+| Bison | No | No | Yes | No |
+
+## Using the Field Journal in the field
+
+The journal loads its data from `data/<namespace>/field_guide/` JSON files, which means datapacks and other mods can extend it with new entries. When you right-click the item, it plays a page-turn sound and opens the encyclopedia screen. You can scroll through entries, view spawn locations, and check food items before you go hunting or attempt to build trust with a wild animal.
+
+<Tip>
+  Before approaching an unfamiliar creature, open the Field Journal and check its **Defensive** flag and **Food** field. A defensive animal you have not fed yet may attack if you get too close — knowing its preferred food ahead of time lets you calm it before it escalates.
+</Tip>

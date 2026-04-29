@@ -1,0 +1,117 @@
+---
+title: "Neutral wildlife in WilderNature"
+description: "A guide to neutral mobs in WilderNature — creatures that are peaceful unless provoked, including deer, raccoons, squirrels, and more."
+keywords: ["neutral mobs", "deer", "giraffe", "minisheep", "raccoon", "squirrel", "swift fox", "turkey", "wildernature", "wildlife"]
+---
+
+Neutral animals are peaceful by default, but they are not indifferent to the world around them. They form herds, sleep at night, react to threats, and remember how you treat them. Some will flee when startled; others will retaliate if you corner them or harm a member of their group. Approach carefully, move slowly, and you will find these animals far more interesting to interact with than a simple passive mob.
+
+<AccordionGroup>
+  <Accordion title="Deer">
+    **Spawn biomes:** Forest, Taiga, Plains, Dark Forest, Birch Forest
+
+    Deer live in herds with a designated leader that the rest of the group follows. They have a detailed awareness system that causes them to react differently depending on whether a player is walking, sprinting, or holding certain items. When startled, panic spreads across the entire herd at once, sending every member fleeing together. Deer seek shelter at night and prefer sleeping on grass blocks. They correctly ignore players in Creative or Spectator mode.
+
+    Killing a **White Deer** applies Bad Omen and Slowness to the player who lands the killing blow.
+
+    **Drops**
+    - Leather (0–3, +0–2 per Looting level)
+    - Venison (1–3, cooked if on fire, +0–3 per Looting level)
+
+    **Special interactions**
+    - Herd-wide panic when any member is startled — the entire group flees together.
+    - Awareness system detects sprinting, proximity, and held items.
+    - White Deer apply Bad Omen and Slowness on kill.
+    - Sleep on grass blocks at night; wake up near players or threats.
+  </Accordion>
+
+  <Accordion title="Giraffe">
+    **Spawn biomes:** Savanna
+
+    Giraffes form small herds and strongly prefer staying together. Babies follow closely behind adults and move with the herd at all times. Giraffes are peaceable and will avoid players when possible, fleeing quickly over long distances when threatened. If cornered, they can defend themselves with powerful kicks, so give them space to retreat. The field guide marks them as friendly, but their herd defense capability puts them in the neutral folder.
+
+    **Drops**
+    - Thick Leather (0–1, +0–1 per Looting level) — right-click with Shears to convert into regular Leather
+
+    **Special interactions**
+    - Prefers staying in herds; babies never stray from adults.
+    - Flees over long distances rather than fighting.
+    - Can kick defensively if escape is cut off.
+  </Accordion>
+
+  <Accordion title="MiniSheep">
+    **Spawn biomes:** Meadow
+
+    MiniSheep form tight herds with a leader and sleep together at night, waking when players or threats come close. Unlike most neutral mobs, MiniSheep actively defend one another — when one is attacked, nearby herd members join the fight. However, they only attack in response to aggression and return to their meadow home once the threat is gone. Spawns are restricted to Meadow biomes only.
+
+    **Drops**
+    - Mutton (1, cooked if on fire)
+
+    **Special interactions**
+    - Herd members assist each other when any individual is attacked.
+    - Return to their home meadow after chasing off a threat.
+    - Sleep at night as a group; wake as a group when disturbed.
+  </Accordion>
+
+  <Accordion title="Raccoon">
+    **Spawn biomes:** Forest, Taiga, Plains
+
+    Raccoons are opportunistic scavengers. During the night they sneak up to crops and nibble on them without fully destroying them, and they also break into containers to loot stored items. Any loot they collect is carried back to a **cache** for deposit. When injured, raccoons can eat from nearby caches to recover health. Occasionally a raccoon deposits items into a cache that generates an additional loot bag alongside the stash.
+
+    With Farm and Charm installed, raccoons will also steal eggs from Chicken Coops and Chicken Nests.
+
+    **Drops**
+    - Loot Bag (0–1, +0–1 per Looting level)
+
+    **Special interactions**
+    - Loots containers and stores items in caches at night.
+    - Nibbles crops at night without destroying the crop block.
+    - Eats from caches to self-heal when injured.
+    - Respects the `mobGriefing` gamerule.
+  </Accordion>
+
+  <Accordion title="Squirrel">
+    **Spawn biomes:** Taiga, Plains, Sunflower Plains, Forest, Birch Forest
+
+    Squirrels build trust with players through item interactions. Offer a squirrel an appropriate food item and it will inspect it — accepted items raise trust, while rejected items are ignored. As trust grows, squirrels become less skittish and will approach the player voluntarily. Squirrels forage from **Hazelnut Bushes** and store collected nuts in their inventory, depositing them into **Hollow Caches** in the environment. Trusted squirrels will occasionally deliver gifts to the player.
+
+    **Drops**
+    - Hazelnut (0–2, +0–1 per Looting level)
+
+    **Special interactions**
+    - Trust system: offer food items to gain trust over time.
+    - Squirrels inspect offered items and accept or reject them.
+    - Forages from Hazelnut Bushes and stores nuts in Hollow Caches.
+    - Trusted squirrels can deliver gifts to the player.
+    - Respects the `mobGriefing` gamerule.
+  </Accordion>
+
+  <Accordion title="SwiftFox">
+    **Spawn biomes:** Taiga
+
+    SwiftFoxes (formerly called Red Wolves) are mischievous and opportunistic. They actively try to steal items directly from a player's hand, and they also pick up ground items from the environment. Stolen items are hidden in the world and the fox remembers the location for later retrieval. Untrusted players are avoided; trusted players receive a very different treatment — the fox will return previously stolen items and even bring gifts. SwiftFoxes sleep when idle for extended periods, with sleeping particles visible above their head.
+
+    **Drops**
+    - No dedicated loot table (no item drops)
+
+    **Special interactions**
+    - Steals items from player hands using a sneak-and-escape approach.
+    - Picks up and hides ground items, remembering their location.
+    - Returns stolen items and delivers gifts to trusted players.
+    - Trust system governs approach/avoidance behavior dynamically.
+    - Sleeps when inactive for long periods.
+  </Accordion>
+
+  <Accordion title="Turkey">
+    **Spawn biomes:** Forest, Birch Forest, Taiga
+
+    Turkeys are ground-dwelling birds that wander forest and taiga biomes. They lay **Turkey Eggs** (not regular eggs), which distinguishes their drops from vanilla chickens. Turkeys are marked as friendly in the field guide but live in the neutral entity folder, suggesting they may respond to certain provocations. They are generally safe to approach.
+
+    **Drops**
+    - Feathers (0–3, +0–2 per Looting level)
+    - Turkey Meat (1–3, cooked if on fire, +0–3 per Looting level)
+
+    **Special interactions**
+    - Lays Turkey Eggs periodically instead of regular Eggs.
+  </Accordion>
+</AccordionGroup>

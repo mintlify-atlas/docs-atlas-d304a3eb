@@ -1,0 +1,84 @@
+---
+title: "Mod compatibility and cross-mod features"
+description: "WilderNature supports Fabric and NeoForge on Minecraft 1.21.1 and integrates with Farm and Charm, Trinkets, Curios, and ModMenu for enhanced gameplay."
+---
+
+WilderNature is built on [Architectury](https://github.com/architectury/architectury-api) (`13.0.8`), a multiplatform framework that lets a single codebase run on both Fabric and NeoForge. This means feature parity between loaders is maintained in a single release cycle, and cross-mod integrations work the same way regardless of which platform you use.
+
+## Supported platforms
+
+<CardGroup cols={2}>
+  <Card title="Fabric" icon="cube">
+    Minecraft **1.21.1** · Fabric Loader `0.16.14` · Fabric API `0.116.3+1.21.1`
+  </Card>
+  <Card title="NeoForge" icon="fire">
+    Minecraft **1.21.1** · NeoForge `21.1.192`
+  </Card>
+</CardGroup>
+
+## Required dependencies
+
+Each platform has its own set of required mods. Install all of them or the game will fail to load.
+
+<Tabs>
+  <Tab title="Fabric">
+    | Mod | Version | Purpose |
+    |---|---|---|
+    | [Fabric API](https://modrinth.com/mod/fabric-api) | `0.116.3+1.21.1` | Core Fabric hooks and events |
+    | [Architectury API](https://modrinth.com/mod/architectury-api) | `13.0.8` | Multiplatform abstraction layer |
+    | [Cloth Config](https://modrinth.com/mod/cloth-config) | `15.0.140` | In-game config screen |
+    | [ModMenu](https://modrinth.com/mod/modmenu) | `11.0.3` | Mod list and config entry point |
+    | [Terraform Wood API](https://modrinth.com/mod/terraform-wood-api) | `11.0.0-alpha.1` | Custom wood type registration |
+    | [Trinkets](https://modrinth.com/mod/trinkets) | `3.10.0` | Accessory slot integration |
+
+    <Note>
+      Cloth Config is bundled inside the WilderNature Fabric jar (shadowed dependency). You do not need to install it separately unless another mod requires it.
+    </Note>
+  </Tab>
+  <Tab title="NeoForge">
+    | Mod | Version | Purpose |
+    |---|---|---|
+    | [Architectury API](https://modrinth.com/mod/architectury-api) | `13.0.8` | Multiplatform abstraction layer |
+    | [Curios](https://modrinth.com/mod/curios) | `9.5.1+1.21.1` | Accessory slot integration (NeoForge equivalent of Trinkets) |
+
+    <Note>
+      NeoForge config registration and syncing was fixed in WilderNature **1.1.4**. If you are on an older version, update before reporting config issues.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Optional integrations
+
+### Farm and Charm
+
+When [Farm and Charm](https://modrinth.com/mod/lets-do-farm-charm) is present, WilderNature enables two additional behaviors:
+
+- **Boars** can transform Dirt and Coarse Dirt into **Fertilized Soil** while rooting, providing an automatic soil upgrade without manual work.
+- **Raccoons** will steal eggs from **Chicken Coops** and **Chicken Nests**, making coop management more challenging and realistic.
+
+These behaviors activate automatically when Farm and Charm is detected on the classpath — no additional configuration is required.
+
+## Accessory slots
+
+WilderNature adds wearable items (such as the Wolf Fur Cloak) that occupy accessory slots.
+
+- On **Fabric**, accessory slots are provided by **Trinkets** (`3.10.0`).
+- On **NeoForge**, they are provided by **Curios** (`9.5.1+1.21.1`).
+
+Both APIs serve the same functional role. Items registered for one are registered for the other automatically through Architectury's abstraction layer.
+
+## ModMenu (Fabric only)
+
+On Fabric, installing **ModMenu** (`11.0.3`) adds a **WilderNature** entry to the in-game mod list. Clicking it opens the Cloth Config settings screen where you can adjust spawn weights and toggle world features without editing files.
+
+ModMenu is optional but strongly recommended for any modpack or server where operators need easy access to spawn tuning.
+
+## Architectury multiplatform design
+
+WilderNature uses Architectury to share its entire game logic — entities, behaviors, world generation, and data loading — between Fabric and NeoForge. Platform-specific code is limited to:
+
+- Config registration (Cloth Config on Fabric, NeoForge config system on NeoForge)
+- Accessory slot hooks (Trinkets vs. Curios)
+- Loader-specific dependency wiring
+
+This means bugs fixed on one platform are automatically fixed on the other in the same release, and datapack content (including custom Guild Commissions) is fully portable between both loaders.

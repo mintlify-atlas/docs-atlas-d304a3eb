@@ -1,0 +1,71 @@
+---
+title: "Trust and taming: bonding with wild animals"
+description: "WilderNature's trust system lets you build relationships with select wild animals over time, unlocking companion behaviors and special abilities."
+---
+
+WilderNature draws a clear line between instant taming and trust-building. Some animals — like the Dog — become full companions once tamed. Others can never be "owned" in the traditional sense, but will gradually warm to you through repeated positive interactions, unlocking behaviors that are otherwise unavailable. Understanding which approach an animal uses, and what it takes to shift its behavior, is central to getting the most out of WilderNature's wildlife systems.
+
+## How the trust system works
+
+Trust is built by feeding an animal the items it accepts, or through sustained non-threatening interaction over time. As trust increases:
+
+- The animal shifts from avoiding or ignoring you to acknowledging your presence.
+- Particle effects appear above the animal's head to give you visual feedback on successful interactions.
+- New behaviors unlock — fetching, gift delivery, storage access, or returning stolen items, depending on the species.
+
+Trust can be reduced by attacking the animal, startling it, or behaving in ways the species registers as threatening.
+
+<Warning>
+  Attacking a trust-sensitive animal — even accidentally — will reduce or reset its trust toward you. Keep weapons holstered when approaching animals you are trying to bond with, and avoid sprinting directly at them, as several species (including Deer) have awareness systems that respond to fast movement and held items.
+</Warning>
+
+## Per-animal trust breakdown
+
+<AccordionGroup>
+  <Accordion title="Dog">
+    Dogs are the most fully-featured companion animal in WilderNature. They are tamed by feeding **cooked meat** — bones no longer work as taming items. Once tamed, a Dog develops a rich set of companion behaviors:
+
+    - **Fetch and delivery**: Throw a bone with Shift + Right-Click and the Dog will retrieve it and return it to you.
+    - **Burrow storage**: Dogs dig and maintain personal burrow caches where they store carried items. Tamed Dogs will deposit and retrieve items from their burrow.
+    - **Hunting skeletons**: Dogs actively target and hunt nearby Skeletons, and will react to their drops.
+    - **Rain shelter-seeking**: Dogs seek covered shelter during rain rather than standing idle in the open.
+    - **Resting**: Dogs lie down and sleep near their owner when not otherwise occupied.
+    - **Raccoon and Creeper awareness**: Dogs react defensively when Raccoons or Creepers are nearby.
+
+    The Dog's food tag is `#wildernature:dog_food`. It spawns in **Plains** biomes.
+  </Accordion>
+
+  <Accordion title="Scorpion">
+    Scorpions are defensive and will ambush nearby targets, striking with poison before retreating. They live hidden beneath **Desert** biomes and burrow into Dirt, Coarse Dirt, and Sand.
+
+    Trust is built by offering **Fermented Spider Eyes**. With each accepted item, trust increases and the Scorpion becomes less likely to treat you as a threat.
+
+    - **Glowing eyes**: A Scorpion's eyes glow in the dark just before it strikes. As trust builds, this becomes a social signal rather than an attack warning — their presence in dark areas is revealed to you rather than hidden.
+
+    Scorpions are flagged as defensive and tameable in the Field Journal. They are never flagged as friendly or neutral — patience and consistent feeding are the only path to a stable relationship.
+  </Accordion>
+
+  <Accordion title="Squirrel">
+    Squirrels operate on an item-inspection trust model. When you offer an item, the Squirrel will inspect it and either accept or reject it. Accepted items increase trust; rejected items do nothing. The food tag is `#wildernature:squirrel_food`.
+
+    Once a Squirrel trusts you, additional behaviors unlock:
+
+    - **Foraging**: Squirrels forage from Hazelnut Bushes and store collected nuts in their personal inventory. The `mobGriefing` gamerule is respected.
+    - **Hollow cache storage**: Trusted Squirrels can use Hollow Cache blocks to stash their nuts.
+    - **Gift delivery**: Squirrels with high trust will bring you small gifts.
+
+    Squirrels are friendly but not tameable in the traditional sense — the trust system is separate from full taming. They spawn across **Taiga, Plains, Sunflower Plains, Forest, and Birch Forest** biomes.
+  </Accordion>
+
+  <Accordion title="SwiftFox">
+    The SwiftFox (formerly Red Wolf) is a neutral creature with a complex trust dynamic built around its item-stealing behavior. SwiftFoxes will steal items directly from your hands or from the ground, hide those items in the world, and remember where they stashed them.
+
+    Trust changes how the SwiftFox treats you:
+
+    - **Untrusted**: The SwiftFox actively avoids you and will steal from you opportunistically.
+    - **Building trust**: Feed the SwiftFox using items from its food tag (`#wildernature:swift_fox_food`). With each positive interaction, its avoidance radius shrinks and its attitude shifts.
+    - **Trusted**: A trusted SwiftFox will return stolen items to you and may deliver gifts.
+
+    The SwiftFox sleeps when idle for extended periods (sleeping particles appear above its head) and has distinct sneak, attack, idle, and sleep animation states. It spawns in **Taiga** biomes.
+  </Accordion>
+</AccordionGroup>

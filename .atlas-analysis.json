@@ -1,0 +1,79 @@
+{
+  "projectType": "general",
+  "projectName": "WilderNature",
+  "projectDescription": "A Minecraft mod for Fabric and NeoForge that adds a wide variety of wildlife, a bounty board system, trophies, and hunting tools to the Let's Do Collection.",
+  "theme": "almond",
+  "primaryColor": "#e0b45f",
+  "lightColor": "#89540f",
+  "darkColor": "#e6dbc4",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation"
+            ]
+          },
+          {
+            "group": "Wildlife",
+            "pages": [
+              "wildlife/passive",
+              "wildlife/neutral",
+              "wildlife/defensive",
+              "wildlife/tameable"
+            ]
+          },
+          {
+            "group": "Game Systems",
+            "pages": [
+              "systems/bounty-board",
+              "systems/field-journal",
+              "systems/hunting",
+              "systems/trust-taming"
+            ]
+          },
+          {
+            "group": "Items & Blocks",
+            "pages": [
+              "content/items",
+              "content/blocks",
+              "content/decorations"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/configuration",
+              "resources/compatibility",
+              "resources/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "20+ wildlife creatures across passive, neutral, defensive, and tameable categories",
+    "Bounty Board with daily Hunt, Gather, Observe, and Explore objectives",
+    "Guild Commissions as special high-value contracts with scaled rewards",
+    "Field Journal (Animal Compendium) for tracking creature information",
+    "Trust-based taming system for select animals (Dog, Scorpion, Squirrel, SwiftFox)",
+    "Advanced creature AI with herd behavior, sleep cycles, and daily routines",
+    "Decorative trophies, banners, and hunting gear",
+    "Cross-platform support for Fabric and NeoForge (Minecraft 1.21.1)"
+  ],
+  "publicApiSurface": [
+    "EntityTypeRegistry — registers all mod entity types",
+    "ObjectRegistry — registers items and blocks",
+    "BountyManager — manages active bounties per player",
+    "BountyCategory (HUNT, GATHER, OBSERVE, EXPLORE)",
+    "GuildCommissionLoader — loads JSON-driven guild commission definitions",
+    "FieldGuideItem — in-game animal encyclopedia",
+    "TagsRegistry — item/entity/block tags for compatibility",
+    "WorldgenRegistry — biome features and worldgen placements"
+  ]
+}

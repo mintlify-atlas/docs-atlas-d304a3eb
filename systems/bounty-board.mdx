@@ -1,0 +1,133 @@
+---
+title: "Bounty Board: daily objectives and rewards"
+description: "Use the WilderNature Bounty Board to accept daily Hunt, Gather, Observe, and Explore objectives — plus special Guild Commissions for high-value rewards."
+---
+
+The Bounty Board is a craftable block that generates a fresh set of daily objectives every in-game day. You can accept one active bounty at a time and track your progress directly from your inventory using the contract item the board hands you. Completing objectives rewards you with loot table drops, experience points, and — for the most demanding commissions — rare trophies and unique items.
+
+<Note>
+  The Bounty Board is temporarily disabled in 1.21.1. The block and its crafting recipe are present in the game, but the board will not dispense or accept bounties until a future update restores full functionality.
+</Note>
+
+## Crafting the Bounty Board
+
+The Bounty Board is crafted with any planks and two sticks in a standard crafting table.
+
+```
+B B B
+B B B
+C   C
+```
+
+| Symbol | Item |
+|--------|------|
+| `B` | Any planks |
+| `C` | Stick |
+
+Yields **1 Bounty Board**. Place it in your base or near a hunting camp to access daily objectives.
+
+## Bounty types
+
+Each day the board generates a mix of the four bounty types below. Rewards scale with the required amount — larger tasks consistently grant better loot and more experience.
+
+<Tabs>
+  <Tab title="Hunt">
+    **Hunt** bounties ask you to kill a set number of a specific WilderNature creature.
+
+    - The target entity and required kill count are shown on your **Tracking Order** contract item.
+    - Kill counts are tracked automatically when the target entity dies and you contributed to the kill.
+    - Neutral creatures require 8–18 kills; defensive creatures 6–14; aggressive creatures 4–12; boss-tier creatures require exactly 1 kill.
+    - Bosses generate an **Elite Bounty** contract instead of a standard Tracking Order.
+  </Tab>
+  <Tab title="Gather">
+    **Gather** bounties ask you to collect a specific item and carry it in your inventory.
+
+    - Progress updates every tick based on how many matching items you currently hold.
+    - You receive a **Provision Request** contract item for the active gather bounty.
+    - Dropping or using the required items below the threshold lowers your tracked progress accordingly.
+  </Tab>
+  <Tab title="Observe">
+    **Observe** bounties ask you to look at a specific creature through your **Spyglass**.
+
+    - Hold the Spyglass and aim at the target creature from up to 32 blocks away.
+    - As soon as the crosshair locks onto the right entity type, the bounty completes immediately.
+    - You receive a **Field Notes** contract item for the active observe bounty.
+  </Tab>
+  <Tab title="Explore">
+    **Explore** bounties ask you to travel to and stand inside a specific biome.
+
+    - As soon as you enter the target biome, the bounty completes.
+    - You receive a **Pathfinder's Call** contract item for the active explore bounty.
+    - These bounties are available on Peaceful difficulty (`allow_peaceful: true` commissions only).
+  </Tab>
+</Tabs>
+
+## Daily refresh
+
+The board's bounty pool resets once per in-game day. The exact set of objectives is shared across all players on the same world — everyone sees the same daily list. Once you accept a bounty, that slot is reserved for you until you complete or abandon it. Abandoned bounties cannot be re-accepted on the same day.
+
+## Guild Commissions
+
+Guild Commissions are special, high-value contracts that sit above the regular daily bounty pool. They follow the same Hunt / Gather / Explore / Observe types but set far larger target amounts and award rare items in return. A completed Guild Commission gives you a **Guild Commission** contract item rather than a standard contract type.
+
+Each commission is defined in a JSON file under `data/<namespace>/guild_commission/`. You can add your own commissions by placing files in a datapack following the same schema. The full list of built-in commissions includes:
+
+| Commission | Type | Target | Amount | Reward |
+|------------|------|--------|--------|--------|
+| Boar Beneath the Oaks | Hunt | Boar | 30 | Truffle Bag |
+| Horn of the Plains | Hunt | Bison | 18 | Bison Horn |
+| Bunny Stalker Trial | Hunt | Rabbit | 50 | Bunny Stalker Banner |
+| Cod Catcher's Mark | Gather | Cod | 40 | Cod Catcher Banner |
+| Lampkeeper's Supply | Gather | Cod | 24 | Fish Oil |
+| Stock the Quiver | Gather | Arrow | 32 | Flint Ammunition |
+| Fox Trapper's Mark | Hunt | SwiftFox | 30 | Fox Trapper Banner |
+| Winter Pelt | Hunt | SwiftFox | 30 | Wolf Fur Cloak |
+| Find Plains | Explore | Plains | 1 | Field Guide |
+| Find Savanna | Explore | Savanna | 1 | Stylin' Purple Hat |
+
+### Example: Boar Beneath the Oaks
+
+```json
+{
+  "id": "wildernature:boar_beneath_the_oaks",
+  "enabled": true,
+  "title": "guild.wildernature.boar_beneath_the_oaks.title",
+  "description": "guild.wildernature.boar_beneath_the_oaks.desc",
+  "type": "hunt",
+  "target": "wildernature:boar",
+  "amount": 30,
+  "allow_peaceful": false,
+  "icon": "wildernature:guild_commission",
+  "reward": {
+    "item": "wildernature:truffle_bag",
+    "count": 1,
+    "experience": 32
+  }
+}
+```
+
+`weight` controls how often a commission is selected relative to others. `repeatable` controls whether the commission can be offered again after completion — if omitted, it defaults to `true`.
+
+## Reward scaling
+
+Reward loot tables are chosen per-bounty and resolved at claim time using the `GIFT` loot context. Experience is awarded separately as a flat value stored on the bounty definition. The design principle from the CHANGELOG applies directly: **larger tasks grant better rewards**. A 30-kill Guild Commission will consistently outvalue a 4-kill aggressive-tier daily hunt.
+
+## Completing a bounty
+
+<Steps>
+  <Step title="Approach the Bounty Board">
+    Right-click the placed Bounty Board to open the daily bounty list. You will see the current objectives and a reward preview for each one.
+  </Step>
+  <Step title="Accept a bounty">
+    Click an objective to accept it. The board hands you a contract item (Tracking Order, Provision Request, Field Notes, or Pathfinder's Call) that tracks your progress in its tooltip.
+  </Step>
+  <Step title="Complete the objective">
+    Hunt the target creatures, gather the required items, observe the creature through your Spyglass, or travel to the target biome — whichever the bounty requires.
+  </Step>
+  <Step title="Return to the Bounty Board">
+    Once the contract item shows the objective as complete, return to the Bounty Board and interact with it to claim your reward.
+  </Step>
+  <Step title="Collect your reward">
+    Items from the bounty's loot table are added directly to your inventory (or dropped at your feet if your inventory is full). Experience points are granted at the same time.
+  </Step>
+</Steps>

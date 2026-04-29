@@ -1,0 +1,182 @@
+---
+title: "WilderNature items: weapons, food, and tools"
+description: "A complete reference for all items added by WilderNature — hunting weapons, ammunition, consumables, special tools, and animal products."
+keywords: ["wildernature", "items", "blunderbuss", "ammunition", "food", "tools", "fur cloak", "field guide"]
+---
+
+WilderNature adds a broad set of items that fit naturally into a wildlife-focused playstyle. You'll find a ranged weapon and its two ammunition types, fresh cuts of meat from mod animals, useful resources harvested from the environment, special tools that open menus or interact with mobs, wearable clothing, and a suite of bounty-related contract items rewarded through the Bounty Board system.
+
+<AccordionGroup>
+
+  <Accordion title="Hunting weapons">
+
+    ### Blunderbuss
+
+    The Blunderbuss is a ranged weapon that fires projectile bullets. It uses a bow-style use animation and has 128 durability. The weapon has a 30-tick fire cooldown after each shot, a default inaccuracy of 2.25, and a default projectile speed of 4.0. It can be repaired with iron ingots at an anvil.
+
+    The Blunderbuss accepts any `AmmunitionItem` subclass as ammo. When loaded with Flint Ammunition it fires a spread of 4–8 pellets at reduced speed and higher individual spread, with each pellet dealing `(damage + 3) × multiplier`. When loaded with Diamond Ammunition it fires a single precise shot.
+
+    **Obtaining:** No crafting recipe is defined in the mod's data files. Obtain it through creative mode or as a special reward.
+
+    ---
+
+    ### Flint Ammunition
+
+    Flint Ammunition is an `UNCOMMON`-rarity ammo item that deals **2 damage** per pellet. When used in the Blunderbuss it produces a shotgun-style scatter of 4–8 pellets.
+
+    **Crafting (shapeless):**
+
+    | Ingredient | Ingredient | Output |
+    |---|---|---|
+    | Gunpowder | Flint | Flint Ammunition ×16 |
+
+    ---
+
+    ### Diamond Ammunition
+
+    Diamond Ammunition is a `COMMON`-rarity ammo item that deals **12 damage** in a single precise shot. Use it when accuracy and high burst damage matter.
+
+    **Crafting (shapeless):**
+
+    | Ingredient | Ingredient | Output |
+    |---|---|---|
+    | Gunpowder | Diamond | Diamond Ammunition ×16 |
+
+  </Accordion>
+
+  <Accordion title="Food and resources">
+
+    ### Meat from mod animals
+
+    WilderNature registers raw and cooked variants of meat for four animals. All cooking methods work: furnace, campfire, and smoker.
+
+    | Raw item | Cooked item | Nutrition equivalent |
+    |---|---|---|
+    | `bison_meat` | `cooked_bison_meat` | Same as beef / cooked beef |
+    | `venison` | `cooked_venison` | Same as mutton / cooked mutton |
+    | `turkey_meat` | `cooked_turkey_meat` | Same as chicken / cooked chicken |
+    | `cassowary_meat` | `cooked_cassowary_meat` | Same as rabbit / cooked rabbit |
+
+    Drop these from their respective animals. Raw meat carries the same hunger-saturation penalties as vanilla equivalents.
+
+    ---
+
+    ### Turkey Egg
+
+    Turkeys lay Turkey Eggs instead of vanilla eggs (changed in 1.1.5). Turkey Eggs behave as throwable projectiles: right-click to throw. On impact they spawn a `ThrownTurkeyEgg` entity that follows the same trajectory logic as a thrown vanilla egg.
+
+    ---
+
+    ### Hazelnut
+
+    Harvested from a Hazelnut Bush at growth stage 2 or 3. Right-clicking at stage 2 yields 1–2 hazelnuts; at the fully-grown stage 3 it yields 2–3. Harvesting resets the bush to stage 1. Hazelnuts are a fast food item: **4 nutrition, 0.3 saturation modifier**. They can also be placed back in the world to plant a new Hazelnut Bush.
+
+    ---
+
+    ### Fish Oil
+
+    Fish Oil stacks to 16. It is crafted from any two fish items.
+
+    **Crafting (shapeless):**
+
+    | Ingredient | Ingredient | Output |
+    |---|---|---|
+    | Any fish (×2) | — | Fish Oil ×2 |
+
+    Fish Oil was recolored in 1.1.5.
+
+    ---
+
+    ### Woodmeal
+
+    Woodmeal is produced through termite activity: termites carry it while returning to their mound, and you can obtain it by cleaning an infested Rotten Log with a shovel (3–7 pieces drop per log). It is also stored inside Termite Mounds and can be found as hidden loot.
+
+    ---
+
+    ### Thick Leather
+
+    Thick Leather drops from Elephants, Hippos, and select other large entities. It is not directly usable as leather — **right-click with Shears** to convert one Thick Leather into regular Leather.
+
+    ---
+
+    ### Truffle
+
+    Truffles are `RARE`-rarity items rooted out by Boars. A Truffle Bag (9 truffles compressed into a block) can be unpacked back into 9 loose truffles in a crafting grid.
+
+  </Accordion>
+
+  <Accordion title="Tools and special items">
+
+    ### Field Guide
+
+    The Field Guide (`UNCOMMON`) opens a dedicated GUI populated from `FieldGuideDataLoader`. Right-clicking plays a page-turn sound and opens an in-game compendium with basic information about mod animals. Previously called the "Animal Compendium".
+
+    ---
+
+    ### Bison Horn
+
+    The Bison Horn is a single-stack item with a 200-tick (10-second) cooldown. Right-clicking plays the bison horn sound and **knocks back all Monster-class entities within 10 blocks**, clearing their current target. Use it as a panic button when surrounded by hostile mobs.
+
+    ---
+
+    ### Loot Bag
+
+    Right-clicking a Loot Bag consumes it and spawns a random item at your feet. The drop table is weighted:
+
+    | Chance | Item |
+    |---|---|
+    | 0.05 % | Diamond |
+    | 1 % | Emerald |
+    | 20 % | Hazelnut |
+    | ~79 % | Random edible item from the registry (excluding `LOOT_BAG_BLACKLIST` tag) |
+
+    Loot Bags are a common reward from the Bounty Board and from Raccoon cache interactions.
+
+    ---
+
+    ### Contract items (Bounty Board rewards)
+
+    All contract items extend `ContractItem` and stack to 1. They display their bounty type, target, progress, reward preview, and experience reward in the item tooltip. Right-clicking the contract does nothing — bring it back to a Bounty Board to turn in a completed bounty.
+
+    | Item | Rarity |
+    |---|---|
+    | Field Notes | `UNCOMMON` |
+    | Pathfinder's Call | `UNCOMMON` |
+    | Provision Request | `UNCOMMON` |
+    | Tracking Order | `RARE` |
+    | Guild Commission | `RARE` |
+    | Elite Bounty | `EPIC` |
+
+    Bounty types encoded in the contract are: `hunt`, `gather`, `observe`, and `explore`.
+
+    ---
+
+    ### Burst of Experience
+
+    The Burst of Experience (`COMMON`) is a consumable that reads an `ExperienceAmount` value from its NBT and grants that many experience points when used. Using it plays a level-up sound and spawns a burst of custom particles. The amount is set by the Bounty Board when it creates the item as a reward.
+
+  </Accordion>
+
+  <Accordion title="Clothing">
+
+    ### Wolf Fur Cloak
+
+    The Wolf Fur Cloak occupies the **chestplate slot** and uses leather armor material for its durability calculation. It does not provide standard armor point values but equips as an `Equipable`. WilderNature checks `FurCloakItem.isEquippedBy(player)` elsewhere to gate certain behaviors.
+
+    The cloak animation was improved and crouch alignment was fixed in 1.1.5.
+
+    **Obtaining:** Complete the **Winter Pelt** Guild Commission (hunt 30 SwiftFoxes) to receive the Wolf Fur Cloak as the commission reward. No crafting recipe is defined.
+
+    ---
+
+    ### Stylin' Purple Hat
+
+    The Stylin' Purple Hat is a `RARE`-rarity **helmet** using a custom `STYLIN_HAT` armor material and a dedicated texture at `textures/models/armor/stylin_purple_hat.png`. It is obtained as a special drop or reward rather than through a standard crafting recipe.
+
+  </Accordion>
+
+</AccordionGroup>
+
+<Note>
+Several reward items — including Loot Bags, Bursts of Experience, and Contract items — are only obtainable through the Bounty Board. Place one in your world and complete daily bounties to earn them. The Truffle Bag block (9 truffles compressed) is also awarded as a high-value commission reward.
+</Note>

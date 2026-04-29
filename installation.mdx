@@ -1,0 +1,76 @@
+---
+title: "Get started with WilderNature"
+description: "Install WilderNature on Fabric or NeoForge for Minecraft 1.21.1. Covers required dependencies, version numbers, and optional Farm and Charm integration."
+---
+
+WilderNature supports both Fabric and NeoForge on Minecraft 1.21.1. Before launching the mod, you need to install the correct mod loader and a small set of required dependencies. Follow the steps below for your platform.
+
+<Warning>
+  The Bounty Board feature is temporarily disabled in 1.21.1. The block and its UI are present in the world but will not function until a future update restores full support.
+</Warning>
+
+<Tabs>
+  <Tab title="Fabric">
+    <Steps>
+      <Step title="Download WilderNature">
+        Go to the WilderNature page on [Modrinth](https://modrinth.com) and download the latest Fabric release for Minecraft **1.21.1** (current version: **1.1.5**).
+      </Step>
+
+      <Step title="Install Fabric Loader">
+        Download and run the [Fabric Installer](https://fabricmc.net/use/installer/). Select Minecraft version **1.21.1** and Fabric Loader version **0.16.14**, then click **Install**.
+      </Step>
+
+      <Step title="Install required dependencies">
+        Download the following mods and place them in your `mods` folder:
+
+        | Mod | Version |
+        |-----|---------|
+        | [Fabric API](https://modrinth.com/mod/fabric-api) | `0.116.3+1.21.1` |
+        | [Cloth Config API](https://modrinth.com/mod/cloth-config) | `15.0.140` |
+        | [ModMenu](https://modrinth.com/mod/modmenu) | `11.0.3` |
+        | [Trinkets](https://modrinth.com/mod/trinkets) | `3.10.0` |
+        | [Terraform Wood API](https://modrinth.com/mod/terraform-wood-api) | `11.0.0-alpha.1` |
+      </Step>
+
+      <Step title="Place WilderNature in your mods folder">
+        Copy the downloaded `wildernature-*.jar` file into your `.minecraft/mods` folder alongside the dependencies from the previous step.
+      </Step>
+
+      <Step title="Launch the game">
+        Open the Minecraft Launcher, select the **Fabric** profile for version **1.21.1**, and click **Play**. WilderNature will load automatically.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="NeoForge">
+    <Steps>
+      <Step title="Download WilderNature">
+        Go to the WilderNature page on [Modrinth](https://modrinth.com) and download the latest NeoForge release for Minecraft **1.21.1** (current version: **1.1.5**).
+      </Step>
+
+      <Step title="Install NeoForge">
+        Download the [NeoForge Installer](https://neoforged.net/) for version **21.1.192** and run it. Select **Install client** (or **Install server** for a dedicated server), then click **OK**.
+      </Step>
+
+      <Step title="Install required dependencies">
+        Download the following mod and place it in your `mods` folder:
+
+        | Mod | Version |
+        |-----|---------|
+        | [Curios API](https://modrinth.com/mod/curios) | `9.5.1+1.21.1` |
+      </Step>
+
+      <Step title="Place WilderNature in your mods folder">
+        Copy the downloaded `wildernature-*.jar` file into your `.minecraft/mods` folder alongside Curios API.
+      </Step>
+
+      <Step title="Launch the game">
+        Open the Minecraft Launcher, select the **NeoForge** profile for version **1.21.1**, and click **Play**. WilderNature will load automatically.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Note>
+  If you have [Farm and Charm](https://modrinth.com/mod/farm-and-charm) installed, WilderNature adds optional compatibility: Boars can transform Dirt and Coarse Dirt into Fertilized Soil, and Raccoons will steal eggs from Chicken Coops and Chicken Nests. Farm and Charm is not required, but it enhances gameplay when both mods are present.
+</Note>

@@ -1,0 +1,184 @@
+---
+title: "WilderNature changelog and version history"
+description: "Full version history for WilderNature — covering new creatures, behavior reworks, bug fixes, and feature additions across all releases."
+---
+
+WilderNature has evolved from its initial 1.21.1 port into a fully featured wildlife mod with overhauled creature AI, a daily bounty system, and a rich set of world structures. The changelog below covers every public release from the port in 1.1.0 through the major 1.1.5 update.
+
+<Note>
+  This page tracks releases documented in the project's CHANGELOG.md. For the latest release and download links, visit the [Modrinth page](https://modrinth.com/mod/lets-do-wildernature) or the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/lets-do-wildernature).
+</Note>
+
+<AccordionGroup>
+  <Accordion title="1.1.5 — Behaviors, new creatures, and world structures">
+    This update makes WilderNature entities feel more alive, adding distinct behaviors, daily routines, sleep cycles, and interactions with the world around them.
+
+    **Fixed**
+    - Idle animations for most entities are now much smoother and more natural
+    - Hazelnut Bushes no longer turn into Sweetberry Bushes when bone mealed
+    - Improved wolf fur cloak animation and crouch alignment
+
+    **Changed**
+    - Recolored Hazelnut Bushes
+    - Recolored Fish Oil
+    - BountyBoard got a texture and model redone from scratch
+    - Turkeys now lay Turkey Eggs instead of regular Eggs
+    - RedWolf has been renamed to SwiftFox
+
+    ---
+
+    **Bounty Board**
+    - Added a daily bounty system with fresh objectives every day
+    - Added Hunt, Gather, Observe, and Explore bounty types
+    - Rewards now scale with difficulty and task size; larger tasks grant better rewards
+    - Added Guild Commissions as special high-value contracts
+    - Added biome exploration bounties
+    - Added observation bounties using the spyglass
+    - Added reward previews for bounties
+
+    **Hippo**
+    - Added Hippos to the game
+    - Hippos react to nearby players and build up threat over time
+    - Hippos warn before attacking with a threatening display and yawn
+    - Feeding a Hippo calms it down
+    - Hippos defend their young aggressively and snap at fish and attack boats
+    - Hippos graze on land and seek water during the day
+    - Added animations for idle, walking, swimming, eating, threatening, and attacking
+
+    **Giraffe**
+    - Added Giraffes living in small herds that prefer staying together
+    - Giraffes are peaceful and avoid players when possible
+    - If threatened they flee quickly over long distances and can defend themselves with powerful kicks
+    - Babies stay close to adults and follow the herd
+
+    **Scorpion**
+    - Scorpions live hidden beneath the surface and burrow into Dirt, Coarse Dirt, and Sand
+    - They ambush nearby targets with poison before retreating
+    - A trust-based system allows players to carefully calm and tame them using Fermented Spider Eyes
+    - Their glowing eyes reveal their presence in the dark just before they strike
+
+    **SwiftFox** *(formerly RedWolf)*
+    - Added player item stealing with sneak and escape logic; SwiftFoxes can steal items directly from player hands
+    - Added ground item stealing; hidden items are remembered and can be retrieved later
+    - Added trust system: trusted SwiftFoxes return stolen items and deliver gifts
+    - SwiftFoxes avoid untrusted players and react dynamically
+    - Added sneak, attack, idle, and sleep animation states; sleep particles appear above the head
+
+    **Cassowary rework**
+    - Added territorial behavior with alert, threatening, and attack phases
+    - Cassowaries react more aggressively when babies are nearby; babies now have their own model
+    - Added attack effect that briefly slows players on hit
+    - Cassowaries are now classified as neutral mobs — they only attack when provoked or defending territory
+
+    **Bison rework**
+    - Improved herd behavior and coordinated panic that spreads naturally through the herd
+    - Added rolling behavior: rolling Bisons damage nearby entities and can trample Grass into Dirt and Coarse Dirt
+    - Added block and dust particles while rolling
+
+    **Deer rework**
+    - Added awareness system reacting to player movement, sprinting, and held items
+    - Added panic system with herd-wide reactions and leader-following
+    - Added sleeping behavior with preparation and wake-up triggers; Deer prefer sleeping on grass and seek shelter at night
+    - Deer correctly ignore Creative and Spectator players
+
+    **Boar rework**
+    - Reworked rooting behavior with smarter targeting and a preparation phase before digging
+    - Truffles can encourage rooting; rooting now uses a loot table system with cooldowns
+    - Boars can eat from caches when injured; rooting works on Dirt and Coarse Dirt with reduced loot chance
+    - Respects `mobGriefing` gamerule
+
+    **Raccoon rework**
+    - Raccoons can loot containers and deposit items into caches
+    - Chance to generate additional loot bags when storing; crop nibbling at night does not destroy crops
+    - Raccoons can eat from caches when injured
+    - Respects `mobGriefing` gamerule
+
+    **Squirrel rework**
+    - Added trust system: Squirrels inspect and accept or reject items; accepted items increase trust
+    - Squirrels forage from Hazelnut Bushes and store collected nuts in hollow caches
+    - Trusted Squirrels can deliver gifts
+    - Respects `mobGriefing` gamerule
+
+    **Dog rework**
+    - Dogs now hunt skeletons and react to their drops
+    - Added burrow storage system; Dogs can pick up, carry, store, and deliver items to their owner
+    - Dogs react to nearby Raccoons and Creepers; seek shelter during rain; can rest, lie down, and sleep near their owner
+    - Dogs are now tamed and fed with cooked meat instead of bones
+
+    **Hedgehog rework**
+    - Added defensive curl that reduces damage; curled Hedgehogs damage nearby entities
+    - Added daytime sleeping with health regeneration while resting
+    - Added sniffing behavior; Hedgehogs interact with mushrooms and berries
+
+    **MiniSheep rework**
+    - MiniSheeps now form herds and follow a leader; sleep at night and wake when players or threats are nearby
+    - When attacked, nearby MiniSheeps defend each other; they return to their meadow home after chasing enemies
+    - Added running behavior and animation; spawns reduced to Meadow biome only
+
+    **Lion**
+    - Added Lions roaming the Savanna in small prides
+    - Lions rest and sleep during the day and become active when disturbed or during hunting moments
+    - They defend their group if threatened
+
+    **Termites and Termite Mounds**
+    - Added Termites and Termite Mounds to the Savanna
+    - Termites build colonies, live inside mounds, and collect resources from nearby logs
+    - Hidden storage chambers can be found inside some mounds; killing a Termite at the right moment may drop Woodmeal
+
+    **Rotten Logs**
+    - Logs near Termite Mounds can become Rotten Logs over time and be infested by Termites
+    - Infested logs can be cleaned with a shovel, potentially rewarding Woodmeal
+    - Rotten Logs filled with Dirt can be transformed into Farmland
+
+    **New additions**
+    - Hollow Cache — a Tree Stump spawning in Forest and Plains biomes
+    - Mushroom Colonies — a renewable source for mushrooms
+    - Burrow — created by Dogs for shared storage
+    - Bones can now be thrown with Shift-Right-Click
+    - BeaverDam — placed by Beavers near or inside water; good source for sticks
+    - Woodmeal — produced through Termite activity and stored in mounds
+    - Field Journal (formerly Animal Compendium) — shows basic information about certain animals
+    - ThickLeather — dropped by Elephants, Hippos, and other entities; right-click with Shears to convert to Leather
+
+    **Farm and Charm integration**
+    - Boars can transform Dirt and Coarse Dirt into Fertilized Soil
+    - Raccoons steal eggs from Chicken Coops and Chicken Nests
+  </Accordion>
+
+  <Accordion title="1.1.4 — NeoForge config fix and breeding foods">
+    **Fixed**
+    - Fixed NeoForge config registration and syncing
+    - Added proper breeding food items for Bison, Cassowary, MiniSheep, Penguin, and RedWolf
+
+    **Changed**
+    - Updated Termite Spawn Egg texture
+  </Accordion>
+
+  <Accordion title="1.1.3 — White Deer effects">
+    **Added**
+    - White Deer now apply Bad Omen and Slowness to the player who kills them
+
+    **Changed**
+    - Normal Deer deaths no longer trigger status effect debuffs
+  </Accordion>
+
+  <Accordion title="1.1.2 — Bounty Board crash fix">
+    **Fixed**
+    - Fixed a crash that occurred when breaking the Bounty Board
+  </Accordion>
+
+  <Accordion title="1.1.1 — Dedicated server crash fix">
+    **Fixed**
+    - Fixed a dedicated server crash caused by `ContractItem`
+  </Accordion>
+
+  <Accordion title="1.1.0 — Port to Minecraft 1.21.1">
+    **Ported to 1.21.1**
+
+    Initial port of WilderNature to Minecraft 1.21.1 on Fabric and NeoForge via Architectury.
+
+    <Note>
+      This version was not feature complete at release. Full feature parity was restored progressively across 1.1.1 through 1.1.5.
+    </Note>
+  </Accordion>
+</AccordionGroup>

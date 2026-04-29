@@ -1,0 +1,78 @@
+---
+title: "Decorations: trophies, banners, and armor"
+description: "Decorate your hunting lodge with WilderNature trophies that provide passive effects, hang themed banners, and craft unique wildlife-inspired armor."
+keywords: ["wildernature", "trophies", "banners", "armor", "deer trophy", "bison trophy", "swift fox trophy", "fur cloak", "completionist banner"]
+---
+
+WilderNature's decorative items do more than look good on a wall. Each mounted trophy has an active interaction that produces a distinct gameplay effect, the three completionist banners mark your hunting achievements, and the Wolf Fur Cloak and Stylin' Purple Hat round out the wildlife-themed wardrobe. All wall-mounted pieces require a solid block face to attach to and drop as items when broken or when their support is removed.
+
+## Trophy blocks
+
+All three trophy blocks extend `WallDecorationBlock`, meaning they mount flush against any horizontal-facing solid surface. Place the item while looking at a wall and the trophy orients itself automatically. Each trophy has its own active effect triggered by right-clicking.
+
+<CardGroup cols={2}>
+
+  <Card title="Deer Trophy" icon="deer">
+    **Effect (right-click):** Marks every animal within 32 blocks with the `marked_prey` mob effect for 30 seconds, and grants the interacting player `hunter's_sense` for 30 seconds. The trophy has **3 charges** that refill between sessions. There is a 200-tick (10-second) cooldown between uses; attempting to use it too quickly or when empty produces smoke particles and a low didgeridoo note. Charge and last-used data persist across sessions via `DeerTrophyData` saved data.
+
+    **Obtaining:** Dropped from Deer (or crafted — check loot tables). Mounts to a wall facing the player.
+  </Card>
+
+  <Card title="Bison Trophy" icon="paw-print">
+    **Effect (right-click):** Plays the bison angry sound, fires a cone of coarse-dirt particles in the facing direction, and **pushes all living entities** (except the player) within 6 blocks away from the trophy. Nearby entities receive a short Nausea and Resistance effect. There is a 3-minute (180-second real-time) cooldown per player.
+
+    **Obtaining:** Dropped from Bison. Mounts to a wall facing the player.
+  </Card>
+
+  <Card title="Swift Fox Trophy" icon="eye">
+    **Effect (right-click):** Scans a 32-block radius for blocks tagged as `MAKES_BLOCK_GLOW` and spawns temporary `GlowingBlock` entities on each one. Blocks are color-coded by type:
+
+    | Block type | Glow color |
+    |---|---|
+    | Containers (chest, barrel, shulker box) | White |
+    | Trapped Chest | Red |
+    | Mob Spawner | Purple |
+    | Crafting Table | Light blue |
+
+    The glow entities join named scoreboard teams that carry the corresponding chat color. There is a 200-tick (10-second) cooldown between uses.
+
+    **Note:** This trophy was registered under the internal name `swift_fox_trophy` following the RedWolf → SwiftFox rename in 1.1.5.
+
+    **Obtaining:** Dropped from Swift Foxes. Mounts to a wall facing the player.
+  </Card>
+
+  <Card title="Placing trophies" icon="hammer">
+    All trophy items show an italic tooltip reading "Can be placed on a wall." Face a solid vertical surface and right-click to mount the trophy. Breaking the block or removing its supporting wall drops the trophy item. Trophies do not need a crafting recipe — they are rewards from hunting their respective animals.
+  </Card>
+
+</CardGroup>
+
+<Tip>
+Place a Deer Trophy near your hunting grounds before a session to mark all nearby prey at once. Combine it with the Blunderbuss for maximum efficiency: use the trophy to reveal and slow animals with `marked_prey`, then pick them off at range. The Swift Fox Trophy is useful for quickly surveying an unexplored structure — activate it from outside to highlight hidden chests and spawners through walls before entering.
+</Tip>
+
+## Banners
+
+WilderNature adds three themed **completionist banners**, each marking a different hunting specialisation. Banners can be placed on the floor (using a rotation property with 16 orientations) or mounted to a wall. When placed against a wall, the floor variant automatically switches to its matching wall variant.
+
+Each banner uses a custom texture rendered via `CompletionistBannerEntity`.
+
+| Banner | Wall variant | Texture |
+|---|---|---|
+| Fox Trapper Banner | Fox Trapper Wall Banner | `textures/banner/fox_trapper.png` |
+| Bunny Stalker Banner | Bunny Stalker Wall Banner | `textures/banner/rabbit_hunter.png` |
+| Cod Catcher Banner | Cod Catcher Wall Banner | `textures/banner/cod_catcher.png` |
+
+Banners are awarded through the Bounty Board completionist track. They have wood sound and a strength of 1. Removing the block they rest on drops the banner item.
+
+## Armor
+
+### Wolf Fur Cloak
+
+The Wolf Fur Cloak equips in the **chestplate slot** and uses leather armor material for its durability value. It does not add standard armor points but it is checked by WilderNature's systems — for example, certain animal interactions behave differently when the player is wearing the cloak.
+
+The cloak uses a custom animation. Crouch alignment and animation smoothness were improved in 1.1.5. Obtain it by completing the **Winter Pelt** Guild Commission (hunt 30 SwiftFoxes).
+
+### Stylin' Purple Hat
+
+The Stylin' Purple Hat is a `RARE` **helmet** with a unique custom armor material (`STYLIN_HAT`) and a dedicated model texture at `textures/models/armor/stylin_purple_hat.png`. It is not craftable through a standard recipe — it appears as a special drop or high-rarity Bounty Board reward.

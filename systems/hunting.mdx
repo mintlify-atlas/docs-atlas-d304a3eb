@@ -1,0 +1,73 @@
+---
+title: "Hunting: weapons, loot, and the chase"
+description: "Learn how hunting works in WilderNature — craft a Blunderbuss, load ammunition, track prey across biomes, and collect rare drops and meat."
+---
+
+Hunting in WilderNature goes beyond the vanilla bow-and-arrow loop. The mod adds a craftable firearm, dedicated ammunition types, new meat from every large animal, and a set of trophy drops that reward persistence. Whether you are fulfilling a Bounty Board contract or simply stocking up on provisions, the hunting systems give every encounter a sense of weight and consequence.
+
+## The Blunderbuss
+
+The Blunderbuss is WilderNature's ranged weapon. It fires loaded ammunition from your inventory and has a fire delay of 30 ticks (1.5 seconds) between shots. When fired, it emits a muzzle-flash particle effect and a distinctive shot sound, followed by a reload sound 40 ticks later. The weapon has **128 durability** and is repaired with **iron ingots** at an anvil.
+
+No crafting recipe is defined for the Blunderbuss in the mod's data files. Obtain it through creative mode or as a reward from advanced bounties and Guild Commissions.
+
+### Ammunition types
+
+WilderNature provides two ammunition types. Both are crafted shapeless in a crafting table and yield 16 rounds per craft.
+
+**Flint Ammunition** — standard shot
+
+```
+Gunpowder + Flint → 16 Flint Ammunition
+```
+
+**Diamond Ammunition** — premium shot
+
+```
+Gunpowder + Diamond → 16 Diamond Ammunition
+```
+
+When you fire **Flint Ammunition**, the Blunderbuss fires a spread of 4–8 pellets simultaneously. Each pellet has increased base damage (`bulletItem.getDamage() + 3`) scaled by the weapon's damage multiplier, and ignores standard invulnerability frames — making it effective at close range against large or fast-moving targets. When you fire any other ammunition type, the Blunderbuss fires a single accurate projectile.
+
+Both types are consumed one round per shot (except in Creative mode).
+
+## New meats and drops
+
+Every large WilderNature animal that can be hunted drops raw meat specific to its species. All raw meats can be cooked in a furnace, smoker, or over a campfire.
+
+| Animal | Raw drop | Cooked form |
+|--------|----------|-------------|
+| Bison | Raw Bison Meat | Cooked Bison Meat |
+| Deer | Raw Venison | Cooked Venison |
+| Turkey | Raw Turkey | Cooked Turkey |
+| Cassowary | Raw Cassowary Meat | Cooked Cassowary Meat |
+
+Each cooked meat variant has its own campfire and smoker recipe, matching the standard vanilla cooking workflow.
+
+## Fish Oil
+
+Two fish of any type can be combined shapeless in a crafting table to produce Fish Oil. Fish Oil is a campfire fuel item — it can be used in place of standard fuel sources to light and maintain a campfire.
+
+```
+Fish + Fish → 2 Fish Oil
+```
+
+The Fish Oil crafting recipe accepts the `minecraft:fishes` tag, so cod, salmon, tropical fish, and pufferfish all work.
+
+## ThickLeather
+
+Elephants and Hippos drop **ThickLeather** instead of regular Leather. ThickLeather cannot be used directly in vanilla leather recipes. To convert it, **Right-Click it with Shears** — this transforms one ThickLeather into regular Leather that works in all standard crafting recipes.
+
+ThickLeather is also dropped by other large WilderNature entities. Check their loot tables or your in-game recipe viewer to see which animals yield it.
+
+## Bison Horn
+
+The **Bison Horn** is a master huntsman's trophy dropped by Bisons, and also awarded as the reward for the **Horn of the Plains** Guild Commission (18 Bison kills). It serves as a high-tier collectible and can be displayed as a decorative item.
+
+## Throwing bones
+
+Vanilla bones can now be thrown. Hold a bone and use **Shift + Right-Click** to throw it. This interacts with the Dog's fetch behavior — a trusted Dog will retrieve thrown bones and bring them back to you.
+
+<Tip>
+  Hunting for its own sake is profitable, but pairing each session with an active Bounty Board contract makes it significantly more so. Hunt, Gather, and Guild Commission bounties all reward experience on top of their loot table drops. See [Bounty Board](/systems/bounty-board) for how to accept and complete contracts.
+</Tip>

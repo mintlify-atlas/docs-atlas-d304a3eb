@@ -1,0 +1,199 @@
+---
+title: "Configuring WilderNature"
+description: "Learn how to configure WilderNature's mob spawning, gamerule interactions, and guild commission rewards to customize your gameplay experience."
+---
+
+WilderNature is designed to slot into any modpack or server setup without requiring manual file editing. Most settings are accessible through a graphical config screen powered by Cloth Config, while advanced customization — such as adding your own Guild Commissions — uses Minecraft's standard datapack system for maximum compatibility and server-side control.
+
+## Config screen
+
+On Fabric, WilderNature integrates with **Cloth Config** (`cloth-config-fabric:15.0.140`) to provide an in-game settings screen. You can open it from the **ModMenu** mod list or directly from the main menu's Mods button.
+
+<Note>
+  The config screen is available on Fabric only. On NeoForge, configuration is handled through NeoForge's own config system and is synced from server to client automatically (fixed in 1.1.4).
+</Note>
+
+### Spawn settings
+
+Every creature in WilderNature has three tunable spawn parameters. Changes take effect after restarting the world.
+
+| Setting | Default | Description |
+|---|---|---|
+| `<Mob>SpawnWeight` | varies | Relative frequency compared to vanilla mobs. Higher = more common. |
+| `<Mob>MinGroupSize` | varies | Minimum number spawned per attempt. |
+| `<Mob>MaxGroupSize` | varies | Maximum number spawned per attempt. |
+
+Default spawn weights and group sizes per creature:
+
+| Creature | Spawn weight | Group size |
+|---|---|---|
+| Boar | 14 | 4–5 |
+| Bison | 14 | 3–6 |
+| Hippo | 14 | 3–6 |
+| MiniSheep | 13 | 3–6 |
+| Deer | 13 | 2–4 |
+| Giraffe | 13 | 2–4 |
+| Hedgehog | 13 | 1–3 |
+| Raccoon | 12 | 2–3 |
+| Turkey | 12 | 3–5 |
+| SwiftFox | 12 | 2–4 |
+| Lion | 12 | 3–5 |
+| Beaver | 11 | 2–3 |
+| Elephant | 10 | 3–5 |
+| Squirrel | 10 | 2–2 |
+| Scorpion | 8 | 1–2 |
+| Cassowary | 7 | 3–5 |
+| Dog | 5 | 1–1 |
+
+### World feature toggles
+
+These booleans control whether certain world-generation features are placed. All default to `true` and require a **world restart** to take effect.
+
+| Setting | Default | Description |
+|---|---|---|
+| `spawnHazelnutBush` | `true` | Places Hazelnut Bushes in Forest and Plains biomes. |
+| `spawnTermiteMound` | `true` | Places Termite Mounds in Savanna biomes. |
+| `spawnHollowCache` | `true` | Places Hollow Cache stumps in Forest and Plains biomes. |
+
+### Vanilla mob removal toggles
+
+WilderNature can suppress vanilla mob spawns in certain biomes to make room for its own creatures. All default to `true`.
+
+| Setting | Default | Description |
+|---|---|---|
+| `removeSavannaAnimals` | `true` | Suppresses vanilla animals in Savanna biomes. |
+| `removeSwampAnimals` | `true` | Suppresses vanilla animals in Swamp biomes. |
+| `removeJungleAnimals` | `true` | Suppresses vanilla animals in Jungle biomes. |
+| `removeForestAnimals` | `true` | Suppresses vanilla animals in Forest biomes. |
+| `addJungleAnimals` | `true` | Adds WilderNature animals to Jungle biomes. |
+
+<Warning>
+  Disabling removal toggles while keeping WilderNature animals enabled can lead to overcrowded biomes. Adjust spawn weights accordingly.
+</Warning>
+
+## MobGriefing gamerule
+
+Several WilderNature behaviors modify blocks or containers in the world. All of them respect Minecraft's built-in `mobGriefing` gamerule — set it to `false` and the behaviors below are disabled entirely.
+
+| Creature | Affected behavior |
+|---|---|
+| **Boar** | Roots up Dirt and Coarse Dirt blocks to find truffles. |
+| **Raccoon** | Loots containers and nibbles crops at night. |
+| **Squirrel** | Forages items from Hazelnut Bushes. |
+
+To disable these behaviors globally without affecting other mobs:
+
+```
+/gamerule mobGriefing false
+```
+
+<Note>
+  This is a vanilla gamerule change. It also affects Enderman block-picking, Creeper explosions, and other base-game behaviors. There is no per-mob toggle for griefing in the current version.
+</Note>
+
+## Guild Commissions
+
+Guild Commissions are high-value contracts that appear on the Bounty Board. The mod ships with ten built-in commissions, and you can add your own using a standard **datapack** — no coding required.
+
+### Datapack path
+
+Place your custom commission JSON files at:
+
+```
+data/wildernature/guild_commission/<your_file>.json
+```
+
+This path works inside any datapack, including world datapacks (`world/datapacks/`) and server-side resource packs.
+
+### JSON format
+
+Below is the `boar_beneath_the_oaks` commission as a reference example:
+
+```json
+{
+  "id": "wildernature:boar_beneath_the_oaks",
+  "enabled": true,
+  "title": "guild.wildernature.boar_beneath_the_oaks.title",
+  "description": "guild.wildernature.boar_beneath_the_oaks.desc",
+  "type": "hunt",
+  "target": "wildernature:boar",
+  "amount": 30,
+  "allow_peaceful": false,
+  "icon": "wildernature:guild_commission",
+  "reward": {
+    "item": "wildernature:truffle_bag",
+    "count": 1,
+    "experience": 32
+  }
+}
+```
+
+### Field reference
+
+<ParamField path="body.id" type="string" required>
+  Namespaced identifier for this commission, e.g. `wildernature:boar_beneath_the_oaks`. Must be unique across all loaded datapacks.
+</ParamField>
+
+<ParamField path="body.enabled" type="boolean" required default="true">
+  Set to `false` to disable this commission without removing the file. Disabled commissions never appear on the Bounty Board.
+</ParamField>
+
+<ParamField path="body.title" type="string" required>
+  Translation key for the commission's display title, e.g. `guild.wildernature.boar_beneath_the_oaks.title`. Define the key in a lang file or use a plain string for datapacks that don't ship translations.
+</ParamField>
+
+<ParamField path="body.description" type="string" required>
+  Translation key (or plain string) shown as the commission's flavor text on the Bounty Board.
+</ParamField>
+
+<ParamField path="body.type" type="string" required>
+  Commission category. Accepted values: `hunt`, `gather`, `observe`, `explore`.
+</ParamField>
+
+<ParamField path="body.target" type="string" required>
+  The objective target as a namespaced ID. For `hunt` and `observe` commissions this is an entity type (e.g. `wildernature:boar`). For `gather` it is an item (e.g. `minecraft:arrow`). For `explore` it is a biome (e.g. `minecraft:plains`).
+</ParamField>
+
+<ParamField path="body.amount" type="number" required>
+  How many of the target must be hunted, gathered, observed, or how many times the biome must be reached. Higher values increase the commission's difficulty and should be matched with better rewards.
+</ParamField>
+
+<ParamField path="body.allow_peaceful" type="boolean" default="false">
+  If `true`, the commission can appear on servers or worlds running Peaceful difficulty. Set to `false` for hunt-type commissions that require killing mobs.
+</ParamField>
+
+<ParamField path="body.icon" type="string">
+  Item or texture used as the commission's icon on the Bounty Board. Accepts a namespaced item ID string (e.g. `wildernature:guild_commission`) or an object with `type` and `value` fields for more control.
+</ParamField>
+
+<ParamField path="body.reward" type="object" required>
+  The reward granted upon completing the commission.
+
+  <Expandable title="reward fields">
+    <ParamField path="body.reward.item" type="string" required>
+      Namespaced item ID awarded on completion, e.g. `wildernature:truffle_bag`.
+    </ParamField>
+    <ParamField path="body.reward.count" type="number" default="1">
+      Stack size of the rewarded item.
+    </ParamField>
+    <ParamField path="body.reward.experience" type="number" default="0">
+      Experience points (not levels) granted alongside the item reward.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField path="body.weight" type="number" default="10">
+  Relative weight controlling how often this commission is selected when the Bounty Board rolls its daily contracts. Higher values make the commission appear more frequently.
+</ParamField>
+
+<ParamField path="body.repeatable" type="boolean" default="true">
+  If `false`, this commission can only be completed once per player per world. Useful for introductory or story-style contracts.
+</ParamField>
+
+### Reload vs. restart
+
+| Change type | How to apply |
+|---|---|
+| Add or modify a commission JSON | `/reload` — takes effect immediately |
+| Change spawn weights or world feature toggles | World restart required |
+| Change the `mobGriefing` gamerule | Immediate (`/gamerule mobGriefing false`) |

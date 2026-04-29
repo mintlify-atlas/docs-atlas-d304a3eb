@@ -1,0 +1,141 @@
+---
+title: "WilderNature blocks: structures and world objects"
+description: "Reference for all functional blocks added by WilderNature — the Bounty Board, Hazelnut Bush, Beaver Dam, Termite Mound, Rotten Log, and more."
+keywords: ["wildernature", "blocks", "bounty board", "hazelnut bush", "beaver dam", "termite mound", "rotten log", "hollow cache"]
+---
+
+WilderNature adds functional blocks that are closely tied to its wildlife systems. Some spawn naturally and act as wildlife habitats or resource nodes; others are placed by mod animals themselves as part of their daily routines. Most blocks can be opened, harvested, or interacted with in ways that reward attentive players.
+
+<AccordionGroup>
+
+  <Accordion title="Bounty Board">
+
+    The Bounty Board is a 2×2 multi-block structure (four block-states: `BOTTOM_LEFT`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_RIGHT`) that you place in the world. It requires a free 2×2 vertical area to place. Right-clicking any part of the board opens the Bounty Board GUI for the placing player.
+
+    The board generates a fresh set of daily bounties every in-game day. Available bounty types are **Hunt**, **Gather**, **Observe**, and **Explore**. Special high-value **Guild Commissions** are also available. Rewards scale with task difficulty and size; you can preview the reward before accepting a bounty.
+
+    When you accept a bounty, a Contract Item is added to your inventory to track progress. Return to any Bounty Board and turn in the completed contract to collect your reward. Breaking the board drops one Bounty Board item.
+
+    **Crafting (shaped):**
+
+    ```
+    B B B
+    B B B
+    C   C
+    ```
+
+    - `B` — any planks
+    - `C` — stick
+
+    **Output:** Bounty Board ×1
+
+    The Bounty Board received a complete texture and model rebuild in 1.1.5.
+
+  </Accordion>
+
+  <Accordion title="Hazelnut Bush">
+
+    Hazelnut Bushes spawn naturally in the world and grow through four age stages (0–3).     Right-click a bush at **age 2** to harvest 1–2 hazelnuts, or at **age 3** (fully grown) to harvest 2–3 hazelnuts. After harvesting, the bush resets to age 1.
+
+    You can accelerate growth with **Bone Meal**: one use advances the age by 1–2 stages.
+
+    - Hazelnut Bushes no longer accidentally convert into Sweetberry Bushes when bone-mealed (fixed in 1.1.5).
+    - The bush was recolored in 1.1.5.
+    - Unlike Sweet Berry Bushes, entities walking through a Hazelnut Bush take no damage.
+    - Squirrels forage from Hazelnut Bushes and store the nuts in Hollow Caches.
+
+  </Accordion>
+
+  <Accordion title="Hollow Cache">
+
+    Hollow Caches are tree-stump-shaped storage blocks that spawn naturally in **Forest** and **Plains** biomes. They have an `OPEN` block state that animates when a player accesses them.
+
+    Right-clicking a Hollow Cache opens its inventory. When opened, custom particles burst from the top; when closed, a second set of particles plays. The block emits a redstone signal proportional to how full its inventory is.
+
+    Squirrels use Hollow Caches to store collected hazelnuts and nuts. Trusted squirrels can also deliver gifts by depositing items into nearby caches.
+
+    Breaking a Hollow Cache drops its contents.
+
+  </Accordion>
+
+  <Accordion title="Burrow">
+
+    Burrows are created by tamed **Dogs** and placed on the ground surface (they share their block properties with Grass Block). A Dog deposits stored items into its Burrow, and the owner can right-click the Burrow to retrieve them.
+
+    Opening a Burrow plays a grass-break sound and emits a container-open game event. Breaking it drops all stored contents. The block also emits a redstone comparator signal based on fullness.
+
+    The same `BurrowBlock` class is reused for **Termite Mound Storage** — hidden chambers sometimes found inside Termite Mounds.
+
+  </Accordion>
+
+  <Accordion title="Beaver Dam">
+
+    Beavers place Beaver Dams near or inside water. The block supports waterlogging, so a dam built in a stream or pond will naturally become waterlogged.
+
+    Beaver Dams are instabreakable (strength 0.3), drop as items when broken, and are a reliable **source of sticks**. Entities moving through an unwaterlogged Beaver Dam are slowed slightly (velocity multiplied by 0.85 on each axis). The block has no collision shape — you can walk through it freely.
+
+  </Accordion>
+
+  <Accordion title="Mushroom Colony">
+
+    Mushroom Colonies come in two variants: **Brown Mushroom Colony** and **Red Mushroom Colony**. They grow through five age stages (0–4) and spread to adjacent valid soil when fully grown, provided the light level is 5 or below and fewer than three other colonies are within a 3-block radius.
+
+    Valid base blocks: Dirt, Coarse Dirt, Grass Block, Podzol, Mycelium, and Farm and Charm Fertilized Soil.
+
+    Right-clicking a fully grown colony (age 4) harvests 1–2 brown mushrooms and a 33 % chance of 1 red mushroom, resetting the colony to age 2.
+
+    Bone Meal advances the colony by one age stage (two stages on Fertilized Soil). Colonies grow faster in forest and taiga biomes, near water, or during rain.
+
+  </Accordion>
+
+  <Accordion title="Termite Mound">
+
+    Termite Mounds are Savanna structures that act as the home base for Termite colonies. Each mound has a `TermiteMoundBlockEntity` that ticks on the server and coordinates termite spawning and resource management.
+
+    Some Termite Mounds contain **hidden storage chambers** (a `TERMITE_MOUND_STORAGE` Burrow block inside) holding accumulated resources such as Woodmeal.
+
+    Termites leave the mound to collect material from nearby logs, carrying Woodmeal back home. Killing a termite while it is carrying Woodmeal rewards the player directly.
+
+  </Accordion>
+
+  <Accordion title="Rotten Log">
+
+    Rotten Logs are created when Termites infest logs near their mound. The block is a rotated-pillar block with four stages tracked by the `STAGE` block-state property:
+
+    | Stage | Description |
+    |---|---|
+    | `hollow` | Default decayed state; open shell of a log |
+    | `infested` | Actively occupied by termites |
+    | `soil` | Hollow log filled with Dirt |
+    | `farmland` | Tilled soil inside the log shell |
+
+    **Interactions:**
+
+    - **Infested stage + Shovel**: Cleans the log, releasing the stored termites back into the world, dropping 3–7 Woodmeal, and reverting connected infested logs to `hollow`. Your shovel takes 1 durability damage.
+    - **Breaking an infested log**: Releases its termites without dropping Woodmeal.
+    - **Hollow stage (Y-axis) + Dirt item**: Fills the log with soil, advancing it to `soil` stage. Consumes one Dirt.
+    - **Soil stage (Y-axis) + Hoe**: Tills the interior into `farmland` stage. The hoe takes 1 durability damage. Moisture is set to 7 if water is within 4 blocks or it is raining.
+
+    Farmland-stage Rotten Logs support crops and track moisture the same way vanilla Farmland does.
+
+  </Accordion>
+
+  <Accordion title="Bag Block (Truffle Bag)">
+
+    The Truffle Bag is a decorative storage block placed with a horizontal facing direction. It is crafted from nine Truffles and functions as a compact way to store and carry truffles. Placing a Truffle Bag item in the world creates the directional block; breaking it drops the bag item.
+
+    **Crafting (shaped, 3×3 full grid):**
+
+    | | | |
+    |---|---|---|
+    | Truffle | Truffle | Truffle |
+    | Truffle | Truffle | Truffle |
+    | Truffle | Truffle | Truffle |
+
+    **Output:** Truffle Bag ×1
+
+    To unpack, place the Truffle Bag item in any crafting grid slot to recover 9 Truffles.
+
+  </Accordion>
+
+</AccordionGroup>
